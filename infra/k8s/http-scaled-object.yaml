@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jovial-pooja-a1f736c4ec-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-f58e85-coll-46a1c4ab348a47e886dc1b83019a4966/ # e.g. /infallible-naveen-... jovial-pooja-a1f736c4ec/
+  scaleTargetRef:
+    name: jovial-pooja-a1f736c4ec-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jovial-pooja-a1f736c4ec-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
